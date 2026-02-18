@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="dist/trademark_nsru.png">
+    <title>ROBOT COMPETITION TIMER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Kanit:wght@300;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/time.css">
+</head>
+
+<body id="main-body">
+    <div class="absolute top-4 right-4 flex gap-4 z-50">
+        <button onclick="toggleFullScreen()" class="text-slate-400 hover:text-slate-700 transition-colors p-2"
+            title="Toggle Fullscreen">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-8 h-8">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
+        </button>
+    </div>
+
+    <div class="flex flex-col items-center justify-center w-full flex-grow relative z-10 select-none">
+
+        <div id="display" class="timer-display text-[25vw] leading-none text-primary transition-all duration-300">
+            00:00
+        </div>
+    </div>
+
+    <div class="w-full max-w-5xl px-8 pb-12 z-20 flex flex-col items-center">
+
+        <div id="status-text"
+            class="text-xl md:text-3xl tech-font text-slate-400 uppercase mb-8 tracking-[0.5em] transition-colors duration-300 font-bold">
+            READY
+        </div>
+
+        <div class="flex items-center justify-center gap-8 w-full mb-12">
+            <button id="reset-btn"
+                class="btn-tech px-10 py-5 rounded text-lg font-bold border-slate-300 text-slate-400 hover:bg-slate-100 hover:text-slate-600 hover:border-slate-400 w-48 shadow-sm">
+                RESET [R]
+            </button>
+
+            <button id="action-btn" class="btn-tech px-16 py-6 rounded text-3xl font-bold bg-white w-80">
+                START
+            </button>
+        </div>
+
+        <div id="setup-panel" class="flex flex-col items-center gap-6 transition-opacity duration-300 w-full mb-4">
+
+            <div class="flex items-center gap-4 text-3xl">
+                <div class="flex flex-col items-center">
+                    <input type="number" id="min-input" placeholder="00" min="0" value="00" onfocus="this.select()"
+                        class="input-tech w-32 py-2 text-5xl">
+                    <span
+                        class="text-xs text-slate-400 mt-2 uppercase tracking-widest tech-font font-bold">Minutes</span>
+                </div>
+                <span class="text-slate-300 pb-8 text-5xl">:</span>
+                <div class="flex flex-col items-center">
+                    <input type="number" id="sec-input" placeholder="00" min="0" max="59" value="00"
+                        onfocus="this.select()" class="input-tech w-32 py-2 text-5xl">
+                    <span
+                        class="text-xs text-slate-400 mt-2 uppercase tracking-widest tech-font font-bold">Seconds</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="setPreset(1, 0)" class="preset-btn">1 MIN</button>
+                <button onclick="setPreset(2, 0)" class="preset-btn">2 MIN</button>
+                <button onclick="setPreset(3, 0)" class="preset-btn">3 MIN</button>
+                <button onclick="setPreset(5, 0)" class="preset-btn">5 MIN</button>
+                <button onclick="setPreset(0, 30)" class="preset-btn">30 SEC</button>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 text-slate-400 text-sm uppercase tracking-widest tech-font opacity-70">
+            Press [SPACE] to Start/Stop • Double Click for Fullscreen
+        </div>
+
+        <div class="text-center mt-6 text-slate-300 text-[10px] uppercase tracking-widest opacity-40 font-light">
+            Copyright © 2026 NSRU
+        </div>
+
+    </div>
+
+    <div id="audio-container"></div>
+    <script src="js/time.js"></script>
+</body>
+
+</html>
